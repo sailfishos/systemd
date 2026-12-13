@@ -48,6 +48,7 @@ Patch12:        systemd-pam_limits-fix.patch
 Patch13:        0003-Skip-tests-in-test-execute-that-don-t-work.patch
 # Fix broken backport
 Patch14:        systemd-backport-core-fix-build-when-seccomp-is-off.patch
+Patch15:        systemd-resolved-domain-blocking.patch
 
 %if %{without systemd_bootstrap}
 BuildRequires:  pkgconfig(glib-2.0)
@@ -179,6 +180,12 @@ This package includes tests for systemd.
 
 %prep
 %autosetup -p1 -n %{name}-%{version}/systemd
+
+# The integration patch only modifies existing upstream files.
+for file in resolved-dns-blocklist.c resolved-dns-blocklist.h; do
+    test -f "../resolved-domain-blocking/$file" || exit 1
+    ln -s "../../../resolved-domain-blocking/$file" "src/resolve/$file" || exit 1
+done
 
 %build
 ntp_servers=({0..3}.sailfishos.pool.ntp.org)
