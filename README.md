@@ -5,3 +5,6 @@
 To update rpm/systemd-mini.spec run
 
     ./precheckin.sh
+
+The downstream [DNS domain blocking module](resolved-domain-blocking/README.md)
+is linked into the resolver source tree during RPM preparation.
