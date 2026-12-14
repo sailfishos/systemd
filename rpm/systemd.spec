@@ -433,6 +433,13 @@ setfacl -Rnm g:wheel:rx,d:g:wheel:rx,g:adm:rx,d:g:adm:rx /var/log/journal/ >/dev
 # remove obsolete systemd-readahead file
 rm -f /.readahead > /dev/null 2>&1 || :
 
+# Set the chassis-type.
+# Might not actually be a handset, but "We don't care. We don't have to. We're the phone company."
+# Note that we ghost the file below
+if [ ! -f %{_sysconfdir}/machine-info ]; then
+printf 'CHASSIS=handset\n' > %{_sysconfdir}/machine-info || :
+fi
+
 %posttrans
 # Make sure all symlinks in /etc/systemd/system point to the new units in
 # /usr/lib/systemd/system and not in /lib/systemd/system
@@ -568,6 +575,7 @@ for a in `find /etc/systemd/system -type l ! -exec test -e {} \; -print`; do sta
 %{_sysconfdir}/udev/udev.conf
 %{system_unit_dir}/default.target
 %{system_unit_dir}/user@.service
+%ghost %{_sysconfdir}/machine-info
 
 %if %{without systemd_bootstrap}
 %files doc
