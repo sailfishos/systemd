@@ -116,7 +116,7 @@ static int dns_blocklist_load_file(const char *path, bool ignore_missing, Set *d
 
                 /* DNS presentation names are more permissive than this file format. In particular, do not
                  * accidentally accept a hosts entry, URL, wildcard or common ad-block expression as a name. */
-                r = strpbrk(name, WHITESPACE "/*:?[]|#^$(){}+") ? -EINVAL : dns_name_normalize(name, &normalized);
+                r = strpbrk(name, WHITESPACE "/*:?[]|#^$(){}+") ? -EINVAL : dns_name_normalize(name, 0, &normalized);
                 if (r == -ENOMEM)
                         return r;
                 if (r < 0 || dns_name_is_root(normalized)) {
